@@ -28,6 +28,7 @@ function parseSettings(raw: Record<string, string>): Settings {
     closingTime: raw.ClosingTime ?? "23:59",
     paymentNote: raw.PaymentNote ?? "",
     oatMilkAddOnPrice: Number(raw.OatMilkAddOnPrice ?? 0),
+    vanillaSyrupAddOnPrice: Number(raw.VanillaSyrupAddOnPrice ?? 0.5),
     instagramHandle: raw.InstagramHandle ? parseInstagramHandle(raw.InstagramHandle) : "",
     googleReviewLink: raw.GoogleReviewLink ?? "",
   };

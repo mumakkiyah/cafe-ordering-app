@@ -8,6 +8,7 @@ export type Settings = {
   closingTime: string; // "12:00"
   paymentNote: string;
   oatMilkAddOnPrice: number;
+  vanillaSyrupAddOnPrice: number; // <-- add this
   instagramHandle: string;
   googleReviewLink: string;
 };
@@ -21,6 +22,7 @@ export type MenuItem = {
   hotPrice: number | null;
   coldPrice: number | null;
   oatMilkAvailable: boolean;
+  vanillaSyrupAvailable: boolean; // <-- add this
   soldOut: boolean;
 };
 

@@ -22,18 +22,28 @@ export default function ProductDetail({
   onAdd: (line: Omit<CartLine, "id">) => void;
   onSelectRelated: (item: MenuItem) => void;
 }) {
-  const defaults = { variant: defaultVariant(item), oatMilk: false, qty: 1 };
+  const defaults = {
+    variant: defaultVariant(item),
+    oatMilk: false,
+    vanillaSyrup: false,
+    qty: 1,
+  };
   const [variant, setVariant] = useState<Variant | null>(defaults.variant);
   const [oatMilk, setOatMilk] = useState(defaults.oatMilk);
+  const [vanillaSyrup, setVanillaSyrup] = useState(defaults.vanillaSyrup);
   const [qty, setQty] = useState(defaults.qty);
 
   const clearSelection = () => {
     setVariant(defaults.variant);
     setOatMilk(defaults.oatMilk);
+    setVanillaSyrup(defaults.vanillaSyrup);
     setQty(defaults.qty);
   };
 
-  const unitPrice = priceForVariant(item, variant) + (oatMilk ? settings.oatMilkAddOnPrice : 0);
+  const unitPrice =
+    priceForVariant(item, variant) +
+    (oatMilk ? settings.oatMilkAddOnPrice : 0) +
+    (vanillaSyrup ? settings.vanillaSyrupAddOnPrice : 0);
   const lineTotal = unitPrice * qty;
 
   const related = menu
@@ -41,10 +51,14 @@ export default function ProductDetail({
     .slice(0, 4);
 
   const handleAdd = () => {
+    const addOns: string[] = [];
+    if (oatMilk) addOns.push("Oat Milk");
+    if (vanillaSyrup) addOns.push("Vanilla Syrup");
+
     onAdd({
       name: item.name,
       variant,
-      addOns: oatMilk ? ["Oat Milk"] : [],
+      addOns,
       qty,
       unitPrice,
       lineTotal,
@@ -106,10 +120,30 @@ export default function ProductDetail({
               {item.oatMilkAvailable && (
                 <label className="flex cursor-pointer items-center justify-between border-b border-stone-200 py-3">
                   <span className="flex items-center gap-2">
-                    <input type="checkbox" checked={oatMilk} onChange={(e) => setOatMilk(e.target.checked)} />
+                    <input
+                      type="checkbox"
+                      checked={oatMilk}
+                      onChange={(e) => setOatMilk(e.target.checked)}
+                    />
                     Oat Milk
                   </span>
                   <span className="font-medium">+{formatMoney(settings.oatMilkAddOnPrice)}</span>
+                </label>
+              )}
+
+              {item.vanillaSyrupAvailable && (
+                <label className="flex cursor-pointer items-center justify-between border-b border-stone-200 py-3">
+                  <span className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={vanillaSyrup}
+                      onChange={(e) => setVanillaSyrup(e.target.checked)}
+                    />
+                    Vanilla Syrup (1 shot)
+                  </span>
+                  <span className="font-medium">
+                    +{formatMoney(settings.vanillaSyrupAddOnPrice)}
+                  </span>
                 </label>
               )}
 

@@ -14,6 +14,7 @@ export const mockSettings: Settings = {
   closingTime: "12:00",
   paymentNote: "100% Cashless via personal PayNow/PayLah!",
   oatMilkAddOnPrice: 0.8,
+  vanillaSyrupAddOnPrice: 0.5,
   instagramHandle: "thecoffeemoose",
   googleReviewLink: "",
 };
@@ -28,6 +29,7 @@ export const mockMenu: MenuItem[] = [
     hotPrice: 3.5,
     coldPrice: 4.0,
     oatMilkAvailable: false,
+    vanillaSyrupAvailable: false,
     soldOut: false,
   },
   {
@@ -39,6 +41,7 @@ export const mockMenu: MenuItem[] = [
     hotPrice: null,
     coldPrice: null,
     oatMilkAvailable: false,
+    vanillaSyrupAvailable: false,
     soldOut: false,
   },
   {
@@ -50,6 +53,7 @@ export const mockMenu: MenuItem[] = [
     hotPrice: 4.0,
     coldPrice: 4.5,
     oatMilkAvailable: true,
+    vanillaSyrupAvailable: true,
     soldOut: false,
   },
   {
@@ -61,6 +65,7 @@ export const mockMenu: MenuItem[] = [
     hotPrice: 4.0,
     coldPrice: 4.5,
     oatMilkAvailable: true,
+    vanillaSyrupAvailable: true,
     soldOut: false,
   },
   {
@@ -72,6 +77,7 @@ export const mockMenu: MenuItem[] = [
     hotPrice: 4.5,
     coldPrice: 5.0,
     oatMilkAvailable: true,
+    vanillaSyrupAvailable: true,
     soldOut: true,
   },
   {
@@ -83,6 +89,7 @@ export const mockMenu: MenuItem[] = [
     hotPrice: null,
     coldPrice: null,
     oatMilkAvailable: false,
+    vanillaSyrupAvailable: false,
     soldOut: false,
   },
 ];
