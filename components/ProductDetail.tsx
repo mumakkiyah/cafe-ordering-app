@@ -117,34 +117,40 @@ export default function ProductDetail({
                 </div>
               )}
 
-              {item.oatMilkAvailable && (
-                <label className="flex cursor-pointer items-center justify-between border-b border-stone-200 py-3">
-                  <span className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={oatMilk}
-                      onChange={(e) => setOatMilk(e.target.checked)}
-                    />
-                    Oat Milk
-                  </span>
-                  <span className="font-medium">+{formatMoney(settings.oatMilkAddOnPrice)}</span>
-                </label>
-              )}
+              {(item.oatMilkAvailable || item.vanillaSyrupAvailable) && (
+                <div className="mt-6">
+                  <h2 className="mb-1 font-medium text-stone-900">Add On</h2>
 
-              {item.vanillaSyrupAvailable && (
-                <label className="flex cursor-pointer items-center justify-between border-b border-stone-200 py-3">
-                  <span className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={vanillaSyrup}
-                      onChange={(e) => setVanillaSyrup(e.target.checked)}
-                    />
-                    Vanilla Syrup (1 shot)
-                  </span>
-                  <span className="font-medium">
-                    +{formatMoney(settings.vanillaSyrupAddOnPrice)}
-                  </span>
-                </label>
+                  {item.oatMilkAvailable && (
+                    <label className="flex cursor-pointer items-center justify-between py-2">
+                      <span className="flex items-center gap-2">
+                        <input
+                          type="checkbox"
+                          checked={oatMilk}
+                          onChange={(e) => setOatMilk(e.target.checked)}
+                        />
+                        Oat Milk
+                      </span>
+                      <span className="font-medium">+{formatMoney(settings.oatMilkAddOnPrice)}</span>
+                    </label>
+                  )}
+
+                  {item.vanillaSyrupAvailable && (
+                    <label className="flex cursor-pointer items-center justify-between py-2">
+                      <span className="flex items-center gap-2">
+                        <input
+                          type="checkbox"
+                          checked={vanillaSyrup}
+                          onChange={(e) => setVanillaSyrup(e.target.checked)}
+                        />
+                        Vanilla Syrup
+                      </span>
+                      <span className="font-medium">
+                        +{formatMoney(settings.vanillaSyrupAddOnPrice)}
+                      </span>
+                    </label>
+                  )}
+                </div>
               )}
 
               <div className="mt-6 flex items-center justify-between">
