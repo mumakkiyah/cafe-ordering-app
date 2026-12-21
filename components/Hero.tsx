@@ -3,80 +3,85 @@ import { formatHours } from "@/lib/openStatus";
 
 export default function Hero({ settings, isOpen }: { settings: Settings; isOpen: boolean }) {
   return (
-    <header className="border-b border-stone-200 bg-stone-50 px-4 py-5 text-center">
-      <div className="mx-auto max-w-2xl">
+    <header className="border-b border-stone-200 bg-stone-50 px-4 py-4">
+      <div className="mx-auto max-w-5xl">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/hero.png"
           alt={settings.cafeName}
-          className="mb-4 w-full rounded-2xl object-cover"
+          className="mb-3 h-36 w-full rounded-2xl object-cover sm:h-48"
         />
 
-        <h1 className="font-heading text-3xl font-bold text-stone-900">{settings.cafeName}</h1>
-        <p className="mx-auto mt-2 max-w-lg text-stone-600">{settings.description}</p>
+        <h1 className="font-heading text-2xl font-bold text-stone-900 sm:text-3xl">
+          {settings.cafeName}
+        </h1>
+        <p className="mt-1 text-sm text-stone-600 sm:text-base">{settings.description}</p>
 
-        {settings.location && (
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.location)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mx-auto mt-3 inline-flex max-w-md items-start gap-2 rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-left hover:bg-stone-50"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="mt-0.5 h-4 w-4 shrink-0 text-stone-500"
-              fill="currentColor"
-              aria-hidden
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {settings.location && (
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.location)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 text-xs font-medium text-stone-800 hover:bg-stone-100 sm:text-sm"
             >
-              <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
-            </svg>
-            <div>
-              <div className="text-sm font-medium text-stone-900 underline decoration-stone-300 underline-offset-2">
+              <svg
+                viewBox="0 0 24 24"
+                className="h-3.5 w-3.5 shrink-0 text-stone-500"
+                fill="currentColor"
+                aria-hidden
+              >
+                <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+              </svg>
+              <span className="underline decoration-stone-300 underline-offset-2">
                 {settings.location}
-              </div>
+              </span>
               {settings.locationNote && (
-                <div className="text-sm italic text-stone-500">{settings.locationNote}</div>
+                <span className="italic text-stone-500">({settings.locationNote})</span>
               )}
-            </div>
-          </a>
-        )}
+            </a>
+          )}
 
-        <div className="mt-3 flex justify-center">
           {isOpen ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-800 sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-green-600" />
               Open · {formatHours(settings)}
             </span>
           ) : (
-            <div className="inline-flex max-w-md items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-left text-sm text-amber-900">
-              <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" fill="currentColor" aria-hidden>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs text-amber-900 sm:text-sm">
+              <svg
+                viewBox="0 0 24 24"
+                className="h-3.5 w-3.5 shrink-0 text-amber-600"
+                fill="currentColor"
+                aria-hidden
+              >
                 <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.41 4.29 4.3-1.42 1.41L11 13V6h2v6.41Z" />
               </svg>
               <span>
-                <span className="font-medium">We are closed now.</span> Orders are open every{" "}
-                {settings.openingDays.join(" & ")}, {formatHours(settings)}.
+                <span className="font-medium">Closed</span> · Orders open{" "}
+                {settings.openingDays.join(" & ")}, {formatHours(settings)}
               </span>
-            </div>
+            </span>
           )}
         </div>
 
-        {settings.paymentNote && (
-          <div className="mt-2 flex items-center justify-center gap-1.5 text-sm text-stone-500">
-            <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="currentColor" aria-hidden>
-              <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4H4V6h16v2Zm0 2v8H4v-8h16Zm-3 4h-2v2h2v-2Z" />
-            </svg>
-            {settings.paymentNote}
-          </div>
-        )}
+        {(settings.paymentNote || settings.instagramHandle || settings.googleReviewLink) && (
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-stone-500 sm:text-sm">
+            {settings.paymentNote && (
+              <span className="inline-flex items-center gap-1.5">
+                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="currentColor" aria-hidden>
+                  <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4H4V6h16v2Zm0 2v8H4v-8h16Zm-3 4h-2v2h2v-2Z" />
+                </svg>
+                {settings.paymentNote}
+              </span>
+            )}
 
-        {(settings.instagramHandle || settings.googleReviewLink) && (
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             {settings.instagramHandle && (
               <a
                 href={`https://instagram.com/${settings.instagramHandle}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-sm font-medium text-stone-600 hover:text-stone-900"
+                className="inline-flex items-center gap-1.5 font-medium text-stone-600 hover:text-stone-900"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
                   <defs>
@@ -111,7 +116,7 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
                 href={settings.googleReviewLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-sm font-medium text-stone-600 hover:text-stone-900"
+                className="inline-flex items-center gap-1.5 font-medium text-stone-600 hover:text-stone-900"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
                   <path
