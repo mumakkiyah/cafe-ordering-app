@@ -9,7 +9,7 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
         <img
           src="/hero.png"
           alt={settings.cafeName}
-          className="mb-3 max-h-64 w-full rounded-2xl object-cover object-center sm:max-h-72"
+          className="mb-3 max-h-64 w-full rounded-2xl bg-[#6f4e2d] object-contain sm:max-h-72"
         />
 
         <h1 className="font-heading text-2xl font-bold text-stone-900 sm:text-3xl">

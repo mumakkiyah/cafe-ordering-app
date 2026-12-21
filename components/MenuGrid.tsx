@@ -17,7 +17,7 @@ export default function MenuGrid({
   const visibleCategories =
     activeCategory === "All" ? categories : categories.filter((c) => c === activeCategory);
 
-  return (
+return (
     <div className="pb-10">
       <nav
         aria-label="Menu categories"
@@ -61,4 +61,5 @@ export default function MenuGrid({
         ))}
       </div>
     </div>
-  );
+  )
+}
