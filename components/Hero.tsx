@@ -12,6 +12,16 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
             ☕ Weekend Home Barista
           </span>
 
+          {/* Mobile Banner: Between badge and heading */}
+          <div className="md:hidden mt-3 h-24 w-full overflow-hidden rounded-xl bg-[#7a5634]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/hero.png"
+              alt={settings.cafeName}
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+
           <h1 className="font-heading mt-3 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl flex items-center gap-2">
             {settings.cafeName}
             <span className="text-2xl sm:text-3xl" aria-hidden>🫎</span>
@@ -137,7 +147,7 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
           )}
         </div>
 
-{/* Right: Split Brand Media Collage */}
+        {/* Right: Split Brand Media Collage */}
         <div className="md:col-span-5 hidden md:block">
           <div className="grid grid-cols-12 gap-3 overflow-hidden rounded-2xl border border-stone-200/40 bg-stone-100 p-2 shadow-sm">
             {/* Banner Section */}
@@ -159,16 +169,6 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
               />
             </div>
           </div>
-        </div>
-
-        {/* Mobile Banner: Compact fallback */}
-        <div className="md:hidden h-28 w-full overflow-hidden rounded-xl bg-[#7a5634]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/hero.png"
-            alt={settings.cafeName}
-            className="h-full w-full object-cover object-center"
-          />
         </div>
 
       </div>
