@@ -21,27 +21,24 @@ return (
     <div className="pb-10">
       <nav
         aria-label="Menu categories"
-        className="sticky top-0 z-10 w-full border-b border-stone-200/80 bg-stone-50/95 backdrop-blur"
-      >
-        <div className="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 py-3">
-          {["All", ...categories].map((category) => {
-            const isActive = activeCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setActiveCategory(category)}
-                className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition ${
-                  isActive
-                    ? "bg-[#9c6f43] text-white"
-                    : "border border-stone-300 bg-white text-stone-700 hover:border-stone-400"
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
+        className="mx-auto mt-4 flex max-w-5xl gap-2 overflow-x-auto px-4 py-2">
+        {["All", ...categories].map((category) => {
+          const isActive = activeCategory === category;
+          return (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setActiveCategory(category)}
+              className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition ${
+                isActive
+                  ? "bg-[#9c6f43] text-white"
+                  : "border border-stone-300 bg-white text-stone-700 hover:border-stone-400"
+              }`}
+            >
+              {category}
+            </button>
+          );
+        })}
       </nav>
 
       <div className="mx-auto mt-6 max-w-5xl space-y-8 px-4">
