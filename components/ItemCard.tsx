@@ -18,16 +18,16 @@ export default function ItemCard({
       type="button"
       disabled={item.soldOut}
       onClick={() => onSelect(item)}
-      className="group flex h-full w-full items-center gap-3 rounded-xl border border-stone-200 bg-white p-3 text-left transition hover:border-[#9c6f43]/40 hover:shadow-sm disabled:opacity-50"
+      className="group flex h-full w-full flex-col items-start gap-2.5 rounded-xl border border-stone-200 bg-white p-2.5 text-left transition hover:border-[#9c6f43]/40 hover:shadow-sm disabled:opacity-50 sm:flex-row sm:items-center sm:gap-3 sm:p-3"
     >
       <ItemImage
         src={`/menu/${item.imageFilename}`}
         alt={item.name}
-        className="h-14 w-14 shrink-0 rounded-lg object-cover transition group-hover:scale-[1.02] sm:h-16 sm:w-16"
+        className="aspect-square w-full shrink-0 rounded-lg object-cover transition group-hover:scale-[1.02] sm:h-16 sm:w-16"
       />
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 w-full flex-1">
         <div className="flex flex-wrap items-center justify-between gap-1">
-          <span className="truncate font-semibold leading-tight text-stone-900 transition group-hover:text-[#855e39]">
+          <span className="truncate text-sm font-semibold leading-tight text-stone-900 transition group-hover:text-[#855e39] sm:text-base">
             {item.name}
           </span>
           {item.soldOut && (
@@ -36,8 +36,8 @@ export default function ItemCard({
             </span>
           )}
         </div>
-        <div className="mt-1 flex flex-wrap items-center gap-2">
-          <span className="text-sm font-semibold text-stone-800">
+        <div className="mt-1 flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span className="text-xs font-semibold text-stone-800 sm:text-sm">
             {priceRangeLabel(item)}
           </span>
           {tempLabel && (
