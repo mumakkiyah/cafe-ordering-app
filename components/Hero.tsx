@@ -12,13 +12,13 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
             ☕ Weekend Home Barista
           </span>
 
-          {/* Mobile Banner: Between badge and heading */}
-          <div className="md:hidden mt-3 h-24 w-full overflow-hidden rounded-xl bg-[#7a5634]">
+        {/* Mobile Banner: Between badge and heading */}
+          <div className="md:hidden mt-3 h-32 w-full overflow-hidden rounded-xl bg-[#7a5634]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/hero.png"
               alt={settings.cafeName}
-              className="h-full w-full object-cover object-center"
+              className="h-full w-full object-contain object-center"
             />
           </div>
 
