@@ -171,16 +171,6 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
           />
         </div>
 
-        {/* Mobile Banner: Compact fallback */}
-        <div className="md:hidden w-full overflow-hidden rounded-xl bg-[#9c6f43] p-4 flex items-center justify-center h-28">
-          <img
-            src="/hero.png"
-            alt="The Coffee Moose banner"
-            className="h-full max-w-full object-contain invert brightness-0"
-            style={{ filter: "brightness(0) invert(1)" }}
-          />
-        </div>
-
       </div>
     </header>
   );
