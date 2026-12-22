@@ -9,31 +9,19 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
       <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-12 md:items-center md:gap-8">
         {/* Left: Brand Details & Info */}
         <div className="flex flex-col items-start text-left md:col-span-7">
-          <span className="hidden rounded-full bg-stone-200/60 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-stone-700 md:inline-flex md:items-center md:gap-1.5">
-            ☕ Weekend Home Barista
-          </span>
-
           {/* Mobile Banner: Compact, full-bleed antlers, zero extra chrome */}
           <div className="w-full overflow-hidden rounded-xl md:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/hero.png"
-              alt={`${settings.cafeName} — Weekend Home Barista`}
+              alt={settings.cafeName}
               className="block h-auto w-full"
             />
           </div>
 
-          <div className="mt-2.5 flex w-full items-baseline justify-between gap-2 md:mt-3">
-            <h1 className="font-heading flex items-center gap-1.5 text-2xl font-bold tracking-tight text-stone-900 sm:text-4xl">
-              {settings.cafeName}
-              <span className="text-xl sm:text-3xl" aria-hidden>
-                🫎
-              </span>
-            </h1>
-            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-stone-500 md:hidden">
-              Weekend Barista
-            </span>
-          </div>
+          <h1 className="font-heading mt-2.5 text-2xl font-bold tracking-tight text-stone-900 sm:text-4xl md:mt-0">
+            {settings.cafeName}
+          </h1>
 
           <p className="mt-1 text-xs leading-snug text-stone-600 sm:text-base md:mt-2">
             {settings.description}
