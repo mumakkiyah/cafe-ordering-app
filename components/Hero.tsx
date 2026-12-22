@@ -137,31 +137,38 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
           )}
         </div>
 
-        {/* Right: Split Brand Media Collage */}
+{/* Right: Split Brand Media Collage */}
         <div className="md:col-span-5 hidden md:block">
-          <div className="grid grid-cols-12 gap-3 overflow-hidden rounded-2xl bg-stone-100 p-2 shadow-sm border border-stone-200/40">
+          <div className="grid grid-cols-12 gap-3 overflow-hidden rounded-2xl border border-stone-200/40 bg-stone-100 p-2 shadow-sm">
             {/* Banner Section */}
-            <div className="col-span-5 flex items-center justify-center rounded-xl bg-[#9c6f43] p-4 h-44">
+            <div className="col-span-5 h-44 overflow-hidden rounded-xl bg-[#7a5634]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/hero.png"
-                alt="Moose brand graphic"
-                className="max-h-full max-w-full object-contain invert brightness-0"
-                style={{ filter: "brightness(0) invert(1)" }}
+                alt={settings.cafeName}
+                className="h-full w-full object-cover object-center"
               />
             </div>
             {/* Coffee Image Section */}
             <div className="col-span-7 h-44 overflow-hidden rounded-xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/menu/mocha.jpg"
-                alt="Latte art on wooden table"
-                className="h-full w-full object-cover"
-                onError={(e) => {
-                  // Fallback to latte or espresso if mocha isn't found
-                  (e.target as HTMLImageElement).src = "/menu/latte.jpg";
-                }}
+                src="/hero-coffee.jpg"
+                alt="Fresh latte art in a blue ceramic cup"
+                className="h-full w-full object-cover object-center"
               />
             </div>
           </div>
+        </div>
+
+        {/* Mobile Banner: Compact fallback */}
+        <div className="md:hidden h-28 w-full overflow-hidden rounded-xl bg-[#7a5634]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/hero.png"
+            alt={settings.cafeName}
+            className="h-full w-full object-cover object-center"
+          />
         </div>
 
         {/* Mobile Banner: Compact fallback */}
