@@ -177,6 +177,7 @@ export default function OrderingApp({ settings, menu }: { settings: Settings; me
             timestamp={orderResult.timestamp}
             cart={cart}
             customer={customer}
+            settings={settings}
             onStartNewOrder={startNewOrder}
           />
         )}
