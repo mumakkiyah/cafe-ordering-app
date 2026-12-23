@@ -124,7 +124,7 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
                       Closed · {daysShort}, {hoursText}
                     </span>
                     <span className="hidden md:inline">
-                      Closed · Open {validDays.join(" & ")}, {hoursText}
+                      Closed · Open for orders on {validDays.join(" & ")}, {hoursText}
                     </span>
                   </>
                 ) : (
