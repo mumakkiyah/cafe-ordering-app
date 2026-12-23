@@ -9,7 +9,7 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
 
   return (
     <header className="border-b border-stone-200/60 bg-stone-50/50 px-4 py-4 md:py-9">
-      <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-12 md:items-start md:gap-8">
+      <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-12 md:items-center md:gap-8">
         {/* Left: Brand Details & Info */}
         <div className="flex flex-col items-start text-left md:col-span-7">
           {/* Mobile Banner: Uncropped, full-bleed antlers */}
@@ -93,7 +93,7 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
           </p>
 
           {/* Compact Location + Hours Row */}
-          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 md:mt-4 md:gap-2.5">
+          <div className="mt-2.5 flex min-h-[30px] flex-wrap items-center gap-1.5 md:mt-4 md:min-h-[34px] md:gap-2.5">
             {settings.location && (
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.location)}`}
@@ -128,7 +128,7 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
                     </span>
                   </>
                 ) : (
-                  <span>Closed · Next opening TBA</span>
+                  <span>Closed · We will be back soon!</span>
                 )}
               </span>
             )}
