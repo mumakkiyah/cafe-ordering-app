@@ -93,13 +93,13 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
           </p>
 
           {/* Compact Location + Hours Row */}
-          <div className="mt-2.5 flex min-h-[30px] flex-wrap items-center gap-1.5 md:mt-4 md:min-h-[34px] md:gap-2.5">
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 md:mt-4 md:gap-2.5">
             {settings.location && (
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.location)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-medium text-stone-800 transition hover:border-stone-300 hover:bg-stone-50 md:px-3.5 md:py-1.5 md:text-xs"
+                className="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-medium text-stone-800 transition hover:border-stone-300 hover:bg-stone-50 md:px-3.5 md:py-1.5 md:text-xs"
               >
                 <span className="text-[#9c6f43]" aria-hidden>
                   📍
@@ -111,12 +111,12 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
             )}
 
             {isOpen ? (
-              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-green-200 bg-green-50 px-2.5 py-1 text-[11px] font-medium text-green-800 md:px-3.5 md:py-1.5 md:text-xs">
+              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-green-200 bg-green-50 px-2.5 py-1 text-[11px] font-medium text-green-800 md:px-3.5 md:py-1.5 md:text-xs">
                 <span className="h-1.5 w-1.5 rounded-full bg-green-600 animate-pulse" />
                 Open{hasSchedule ? ` · ${hoursText}` : ""}
               </span>
             ) : (
-              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-amber-200 bg-amber-50/90 px-2.5 py-1 text-[11px] font-medium text-amber-900 md:px-3.5 md:py-1.5 md:text-xs">
+              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-amber-200 bg-amber-50/90 px-2.5 py-1 text-[11px] font-medium text-amber-900 md:px-3.5 md:py-1.5 md:text-xs">
                 <span aria-hidden>🕒</span>
                 {hasSchedule ? (
                   <>
@@ -124,11 +124,11 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
                       Closed · {daysShort}, {hoursText}
                     </span>
                     <span className="hidden md:inline">
-                      Closed · Open for orders on {validDays.join(" & ")}, {hoursText}
+                      Closed · Orders open {validDays.join(" & ")}, {hoursText}
                     </span>
                   </>
                 ) : (
-                  <span>Closed · We will be back soon!</span>
+                  <span>Closed · We will be back soon for more coffee!</span>
                 )}
               </span>
             )}
