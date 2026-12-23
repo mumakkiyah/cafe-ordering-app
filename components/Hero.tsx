@@ -128,7 +128,7 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
                     </span>
                   </>
                 ) : (
-                  <span>Closed · We will be back soon for more coffee!</span>
+                  <span>Closed · We will be back soon. Check for updated opening times.</span>
                 )}
               </span>
             )}
