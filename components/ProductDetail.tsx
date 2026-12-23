@@ -33,6 +33,14 @@ export default function ProductDetail({
   const [vanillaSyrup, setVanillaSyrup] = useState(defaults.vanillaSyrup);
   const [qty, setQty] = useState(defaults.qty);
 
+  const hasAddOns = item.oatMilkAvailable || item.vanillaSyrupAvailable;
+  const hasOptions = hasVariants(item) || hasAddOns;
+  const hasChanges =
+    variant !== defaults.variant ||
+    oatMilk !== defaults.oatMilk ||
+    vanillaSyrup !== defaults.vanillaSyrup ||
+    qty !== defaults.qty;
+
   const clearSelection = () => {
     setVariant(defaults.variant);
     setOatMilk(defaults.oatMilk);
@@ -71,7 +79,7 @@ export default function ProductDetail({
       <button
         type="button"
         onClick={onBack}
-        className="mb-4 flex items-center gap-1 text-sm font-medium text-stone-600 hover:text-stone-900"
+        className="mb-4 flex items-center gap-1 text-sm font-medium text-stone-600 transition hover:text-stone-900"
       >
         ← Back
       </button>
@@ -93,8 +101,25 @@ export default function ProductDetail({
             </p>
           ) : (
             <>
+              {(hasOptions || hasChanges) && (
+                <div className="mt-6 flex items-center justify-between border-b border-stone-200/80 pb-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                    Customize
+                  </span>
+                  {hasChanges && (
+                    <button
+                      type="button"
+                      onClick={clearSelection}
+                      className="rounded-full px-2.5 py-1 text-xs font-medium text-stone-500 transition hover:bg-stone-100 hover:text-stone-800"
+                    >
+                      Reset all
+                    </button>
+                  )}
+                </div>
+              )}
+
               {hasVariants(item) && (
-                <div className="mt-6">
+                <div className="mt-1">
                   {(["Hot", "Cold"] as Variant[])
                     .filter((v) => (v === "Hot" ? item.hotPrice != null : item.coldPrice != null))
                     .map((v) => (
@@ -111,15 +136,17 @@ export default function ProductDetail({
                           />
                           {v}
                         </span>
-                        <span className="font-medium">{formatMoney(priceForVariant(item, v))}</span>
+                        <span className="font-medium tabular-nums">
+                          {formatMoney(priceForVariant(item, v))}
+                        </span>
                       </label>
                     ))}
                 </div>
               )}
 
-              {(item.oatMilkAvailable || item.vanillaSyrupAvailable) && (
-                <div className="mt-6">
-                  <h2 className="mb-1 font-medium text-stone-900">Add On</h2>
+              {hasAddOns && (
+                <div className="mt-5">
+                  <h2 className="mb-1 text-sm font-medium text-stone-900">Add On</h2>
 
                   {item.oatMilkAvailable && (
                     <label className="flex cursor-pointer items-center justify-between py-2">
@@ -131,7 +158,9 @@ export default function ProductDetail({
                         />
                         Oat Milk
                       </span>
-                      <span className="font-medium">+{formatMoney(settings.oatMilkAddOnPrice)}</span>
+                      <span className="font-medium tabular-nums">
+                        +{formatMoney(settings.oatMilkAddOnPrice)}
+                      </span>
                     </label>
                   )}
 
@@ -145,7 +174,7 @@ export default function ProductDetail({
                         />
                         Vanilla Syrup
                       </span>
-                      <span className="font-medium">
+                      <span className="font-medium tabular-nums">
                         +{formatMoney(settings.vanillaSyrupAddOnPrice)}
                       </span>
                     </label>
@@ -164,7 +193,7 @@ export default function ProductDetail({
                   >
                     −
                   </button>
-                  <span className="w-4 text-center">{qty}</span>
+                  <span className="w-4 text-center tabular-nums">{qty}</span>
                   <button
                     type="button"
                     onClick={() => setQty((q) => q + 1)}
@@ -176,14 +205,6 @@ export default function ProductDetail({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={clearSelection}
-                className="mt-4 text-sm text-stone-500 underline hover:text-stone-700"
-              >
-                Clear selection
-              </button>
-
               {!isOpen ? (
                 <p className="mt-6 rounded-lg bg-stone-100 px-4 py-3 text-sm font-medium text-stone-600">
                   We&apos;re closed right now — check back during opening hours to order.
@@ -192,10 +213,10 @@ export default function ProductDetail({
                 <button
                   type="button"
                   onClick={handleAdd}
-                  className="mt-6 flex w-full items-center justify-between rounded-full bg-[#9c6f43] px-6 py-3 font-medium text-white hover:bg-[#855e39]"
+                  className="mt-6 flex w-full items-center justify-between rounded-full bg-[#9c6f43] px-6 py-3 font-medium text-white transition hover:bg-[#855e39]"
                 >
                   <span>Add</span>
-                  <span>{formatMoney(lineTotal)}</span>
+                  <span className="tabular-nums">{formatMoney(lineTotal)}</span>
                 </button>
               )}
             </>
