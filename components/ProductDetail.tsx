@@ -110,13 +110,14 @@ export default function ProductDetail({
                     <button
                       type="button"
                       onClick={clearSelection}
-                      className="rounded-full px-2.5 py-1 text-xs font-medium text-stone-500 transition hover:bg-stone-100 hover:text-stone-800"
+                      className="rounded-full border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-stone-600 shadow-sm transition hover:border-stone-300 hover:bg-stone-50 hover:text-stone-900"
                     >
                       Reset all
                     </button>
                   )}
                 </div>
               )}
+              
 
               {hasVariants(item) && (
                 <div className="mt-1">
