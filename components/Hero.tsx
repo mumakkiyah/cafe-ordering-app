@@ -2,7 +2,10 @@ import type { Settings } from "@/types";
 import { formatHours } from "@/lib/openStatus";
 
 export default function Hero({ settings, isOpen }: { settings: Settings; isOpen: boolean }) {
-  const daysShort = settings.openingDays.map((d) => d.slice(0, 3)).join("–");
+  const validDays = settings.openingDays.filter((d) => d.trim().length > 0);
+  const daysShort = validDays.map((d) => d.slice(0, 3)).join("–");
+  const hoursText = formatHours(settings);
+  const hasSchedule = validDays.length > 0 && Boolean(hoursText) && !hoursText.includes("undefined");
 
   return (
     <header className="border-b border-stone-200/60 bg-stone-50/50 px-4 py-4 md:py-9">
@@ -110,17 +113,23 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
             {isOpen ? (
               <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-green-200 bg-green-50 px-2.5 py-1 text-[11px] font-medium text-green-800 md:px-3.5 md:py-1.5 md:text-xs">
                 <span className="h-1.5 w-1.5 rounded-full bg-green-600 animate-pulse" />
-                Open · {formatHours(settings)}
+                Open{hasSchedule ? ` · ${hoursText}` : ""}
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-amber-200 bg-amber-50/90 px-2.5 py-1 text-[11px] font-medium text-amber-900 md:px-3.5 md:py-1.5 md:text-xs">
                 <span aria-hidden>🕒</span>
-                <span className="md:hidden">
-                  Closed · {daysShort}, {formatHours(settings)}
-                </span>
-                <span className="hidden md:inline">
-                  Closed · Orders open {settings.openingDays.join(" & ")}, {formatHours(settings)}
-                </span>
+                {hasSchedule ? (
+                  <>
+                    <span className="md:hidden">
+                      Closed · {daysShort}, {hoursText}
+                    </span>
+                    <span className="hidden md:inline">
+                      Closed · Orders open {validDays.join(" & ")}, {hoursText}
+                    </span>
+                  </>
+                ) : (
+                  <span>Closed · Check back for next opening</span>
+                )}
               </span>
             )}
           </div>
