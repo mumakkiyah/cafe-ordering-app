@@ -92,8 +92,8 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
             {settings.description}
           </p>
 
-          {/* Compact Location + Hours Row */}
-          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 md:mt-4 md:gap-2.5">
+          {/* Location + Hours Stack (prevents wrap jitter across states) */}
+          <div className="mt-2.5 flex flex-col items-start gap-1.5 md:mt-4 md:gap-2">
             {settings.location && (
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.location)}`}
@@ -128,7 +128,7 @@ export default function Hero({ settings, isOpen }: { settings: Settings; isOpen:
                     </span>
                   </>
                 ) : (
-                  <span>Closed · We will be back soon. Check for updated opening times.</span>
+                  <span>Closed · Check back for next opening</span>
                 )}
               </span>
             )}
